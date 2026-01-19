@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Reflex Game | Bevan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #10162f, #050814);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .game-box {
+        background: rgba(15, 20, 40, 0.85);
+        padding: 35px 45px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        width: 360px;
+    }
+
+    h1 {
+        margin-top: 0;
+        font-size: 28px;
+        color: #8fa6ff;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 0 25px;
+        font-size: 16px;
+    }
+
+    .arena {
+        position: relative;
+        width: 100%;
+        height: 260px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .target {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #9fb4ff, #4f7cff);
+        box-shadow: 0 0 20px rgba(127,156,255,0.8);
+        cursor: pointer;
+        transition: transform 0.1s;
+    }
+
+    .target:active {
+        transform: scale(0.9);
+    }
+
+    .btn {
+        margin-top: 25px;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #6f8cff, #4f7cff);
+        color: #0a0f1c;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h1>AI Reflex Trainer</h1>
+
+    <div class="stats">
+        <div>Score: <span id="score">0</span></div>
+        <div>Time: <span id="time">30</span>s</div>
+    </div>
+
+    <div class="arena" id="arena"></div>
+
+    <button class="btn" onclick="startGame()">Start Game</button>
+</div>
+
+<script>
+    const arena = document.getElementById("arena");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+
+    let score = 0;
+    let time = 30;
+    let gameInterval;
+    let timerInterval;
+
+    function createTarget() {
+        const target = document.createElement("div");
+        target.classList.add("target");
+
+        const x = Math.random() * (arena.clientWidth - 45);
+        const y = Math.random() * (arena.clientHeight - 45);
+
+        target.style.left = x + "px";
+        target.style.top = y + "px";
+
+        target.onclick = () => {
+            score++;
+            scoreEl.textContent = score;
+            target.remove();
+        };
+
+        arena.appendChild(target);
+
+        setTimeout(() => {
+            if (arena.contains(target)) target.remove();
+        }, 900);
+    }
+
+    function startGame() {
+        arena.innerHTML = "";
+        score = 0;
+        time = 30;
+        scoreEl.textContent = score;
+        timeEl.textContent = time;
+
+        clearInterval(gameInterval);
+        clearInterval(timerInterval);
+
+        gameInterval = setInterval(createTarget, 800);
+
+        timerInterval = setInterval(() => {
+            time--;
+            timeEl.textContent = time;
+
+            if (time <= 0) {
+                clearInterval(gameInterval);
+                clearInterval(timerInterval);
+                arena.innerHTML = "";
+                alert("Game Over! Your Score: " + score);
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

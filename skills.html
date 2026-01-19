@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skills | Bevan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:"Segoe UI",sans-serif;color:#fff;background:#0a0f1c;overflow:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+nav{padding:20px;text-align:center;background:rgba(10,15,28,.8)}
+nav a{color:#cfd6ff;margin:0 20px;text-decoration:none}
+.hero{height:calc(100vh - 80px);display:flex;justify-content:center;align-items:center}
+.card{background:rgba(15,20,40,.75);padding:60px 70px;border-radius:18px;text-align:center;max-width:800px}
+span{color:#7f9cff}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero">
+<div class="card">
+<h1>My <span>Skills</span></h1>
+<p>
+• Python Programming  <br>
+• C Programming  <br>
+• HTML, CSS   <br>
+• Artificial Intelligence Basics  <br>
+• Machine Learning Fundamentals  <br>
+• Image Processing (Introductory) <br> 
+• Problem Solving & Logical Thinking <br> 
+• UI Design Basics  <br>
+
+</p>
+</div>
+</div>
+
+<script>
+/* SAME PARTICLE SCRIPT */
+const c=document.getElementById("particles"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+for(let i=0;i<90;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6});
+function a(){x.clearRect(0,0,c.width,c.height);
+for(let i=0;i<p.length;i++){let d=p[i];d.x+=d.vx;d.y+=d.vy;
+if(d.x<0||d.x>c.width)d.vx*=-1;if(d.y<0||d.y>c.height)d.vy*=-1;
+x.beginPath();x.arc(d.x,d.y,2,0,6.28);x.fillStyle="#8fa6ff";x.fill();
+for(let j=i+1;j<p.length;j++){let e=p[j],dist=Math.hypot(d.x-e.x,d.y-e.y);
+if(dist<120){x.beginPath();x.moveTo(d.x,d.y);x.lineTo(e.x,e.y);x.strokeStyle="rgba(143,166,255,.15)";x.stroke();}}}
+requestAnimationFrame(a)}a();
+</script>
+</body>
+</html>

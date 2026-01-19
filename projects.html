@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Projects | Bevan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        color: #ffffff;
+        background: #0a0f1c;
+        overflow: hidden;
+    }
+
+    canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
+
+    nav {
+        padding: 20px;
+        text-align: center;
+        background: rgba(10, 15, 28, 0.8);
+        backdrop-filter: blur(8px);
+    }
+
+    nav a {
+        color: #cfd6ff;
+        text-decoration: none;
+        margin: 0 20px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #ffffff;
+    }
+
+    .hero {
+        height: calc(100vh - 80px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: rgba(15, 20, 40, 0.75);
+        padding: 60px 70px;
+        border-radius: 18px;
+        text-align: center;
+        max-width: 800px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    }
+
+    .card h1 {
+        font-size: 52px;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .card span {
+        color: #7f9cff;
+    }
+
+    .card p {
+        font-size: 18px;
+        margin-top: 22px;
+        line-height: 1.6;
+        color: #dce0ff;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero">
+    <div class="card">
+        <h1>My <span>Projects</span></h1>
+        <p>
+            🔹 Personal Portfolio Website<br>
+            🔹 AI & ML Mini Projects (Learning Phase)<br>
+            🔹 Python Practice Programs<br>
+            🔹 HTML based games<br><br>
+            <a class="btn" href="game.html">Play AI Reflex Game</a><br>
+
+            More advanced projects coming soon 🚀
+            
+
+        </p>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    const count = 90;
+
+    for (let i = 0; i < count; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: (Math.random() - 0.5) * 0.6
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+            let p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = "#8fa6ff";
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+                let q = particles[j];
+                let dist = Math.hypot(p.x - q.x, p.y - q.y);
+
+                if (dist < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.strokeStyle = "rgba(143,166,255,0.15)";
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.onresize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    };
+</script>
+
+</body>
+</html>
+
